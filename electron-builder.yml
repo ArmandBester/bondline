@@ -1,0 +1,56 @@
+appId: org.bondline.app
+productName: Bondline
+copyright: Copyright © 2026 Bondline contributors
+directories:
+  buildResources: build
+  output: dist
+files:
+  - out/**/*
+  - package.json
+  - LICENSE
+  - NOTICE
+  - THIRD_PARTY_NOTICES.md
+asar: true
+extraMetadata:
+  main: out/main/index.js
+linux:
+  target:
+    - AppImage
+    - deb
+  icon: build/icon.png
+  category: Science
+  maintainer: Bondline contributors <bondline@users.noreply.github.com>
+  syncDesktopName: true
+  synopsis: 2D chemical structure editor
+  description: >-
+    Bondline is an open-source desktop editor for drawing 2D chemical structures and reactions,
+    powered by the Ketcher chemistry engine.
+  desktop:
+    entry:
+      Name: Bondline
+      Comment: Draw chemical structures and reactions
+      Categories: Science;Chemistry;Education;
+  artifactName: ${name}-${version}-${arch}.${ext}
+mac:
+  target:
+    - dmg
+    - zip
+  icon: build/icon.png
+  category: public.app-category.education
+  artifactName: ${name}-${version}-${arch}.${ext}
+  extendInfo:
+    NSHumanReadableCopyright: Copyright © 2026 Bondline contributors
+win:
+  target:
+    - nsis
+    - portable
+  icon: build/icon.ico
+  artifactName: ${name}-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: Bondline
+portable:
+  artifactName: ${name}-${version}-portable.${ext}

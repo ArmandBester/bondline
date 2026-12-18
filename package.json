@@ -1,0 +1,47 @@
+{
+  "name": "bondline",
+  "version": "0.1.0",
+  "description": "An open-source, cross-platform 2D chemical structure editor",
+  "homepage": "https://github.com/bondline/bondline",
+  "main": "./out/main/index.js",
+  "author": "Bondline contributors",
+  "desktopName": "bondline.desktop",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "fetch:ketcher": "node scripts/fetch-ketcher.mjs",
+    "predev": "node scripts/fetch-ketcher.mjs",
+    "dev": "electron-vite dev",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "build": "npm run fetch:ketcher && npm run typecheck && electron-vite build",
+    "postinstall": "node scripts/fetch-ketcher.mjs",
+    "prestart": "node scripts/fetch-ketcher.mjs",
+    "prepackage": "npm run build",
+    "package": "electron-builder",
+    "package:linux": "electron-builder --linux",
+    "package:mac": "electron-builder --mac",
+    "package:win": "electron-builder --win",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "adm-zip": "0.6.1",
+    "electron": "45.8.1",
+    "electron-builder": "26.18.0",
+    "electron-vite": "6.0.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}
