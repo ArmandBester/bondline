@@ -2,7 +2,7 @@
   "name": "bondline",
   "version": "0.1.0",
   "description": "An open-source, cross-platform 2D chemical structure editor",
-  "homepage": "https://github.com/bondline/bondline",
+  "homepage": "https://github.com/ArmandBester/bondline",
   "main": "./out/main/index.js",
   "author": "Bondline contributors",
   "desktopName": "bondline.desktop",
@@ -21,10 +21,10 @@
     "postinstall": "node scripts/fetch-ketcher.mjs",
     "prestart": "node scripts/fetch-ketcher.mjs",
     "prepackage": "npm run build",
-    "package": "electron-builder",
-    "package:linux": "electron-builder --linux",
-    "package:mac": "electron-builder --mac",
-    "package:win": "electron-builder --win",
+    "package": "electron-builder --publish never",
+    "package:linux": "electron-builder --linux --publish never",
+    "package:mac": "electron-builder --mac --publish never",
+    "package:win": "electron-builder --win --publish never",
     "test:e2e": "playwright test"
   },
   "dependencies": {
